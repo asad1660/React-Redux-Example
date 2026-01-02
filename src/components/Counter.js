@@ -1,10 +1,10 @@
 import { useSelector, useDispatch } from "react-redux";
-import { counterActions } from "../store/store.js";
+import { counterActions } from "../store/slices/counterSlice";
 import classes from "./Counter.module.css";
 
 const Counter = () => {
-  const counter = useSelector((state) => state.counter);
-  const showCounter = useSelector((state) => state.showCounter);
+  const counter = useSelector((state) => state.counter.counter);
+  const showCounter = useSelector((state) => state.counter.showCounter);
   const dispatch = useDispatch();
   const toggleCounterHandler = () => {
     //  dispatch({ type: "toggle", showCounter: showCounter });USING REDUX
