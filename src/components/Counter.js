@@ -1,5 +1,5 @@
 import { useSelector, useDispatch } from "react-redux";
-
+import { counterActions } from "../store/store.js";
 import classes from "./Counter.module.css";
 
 const Counter = () => {
@@ -7,18 +7,22 @@ const Counter = () => {
   const showCounter = useSelector((state) => state.showCounter);
   const dispatch = useDispatch();
   const toggleCounterHandler = () => {
-    dispatch({ type: "toggle", showCounter: showCounter });
+    //  dispatch({ type: "toggle", showCounter: showCounter });USING REDUX
+    dispatch(counterActions.toggle());
   };
 
   function handleIncrement() {
-    dispatch({ type: "increment" });
+    // dispatch({ type: "increment" }); USING REDUX
+    dispatch(counterActions.increment());
   }
   function handleIncrease() {
-    dispatch({ type: "increase", payload: 10 });
+    // dispatch({ type: "increase", payload: 10 });USING REDUX
+    dispatch(counterActions.increase(10)); //now we can pass this value and get by defualt in actions.payload
   }
 
   function handleDecrement() {
-    dispatch({ type: "decrement" });
+    // dispatch({ type: "decrement" }); USING REDUX
+    dispatch(counterActions.decrement());
   }
   return (
     <main className={classes.counter}>
